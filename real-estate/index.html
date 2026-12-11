@@ -648,6 +648,13 @@ html.js-ready .reveal { opacity: 1 !important; translate: none !important; trans
   .s-bot-card { padding: 24px 20px; border-radius: 20px; }
 }
 
+/* Big centered play button on phone demo videos */
+.phone-screen .vid-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; padding: 0; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.95); background: rgba(17, 28, 36, 0.85); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3; transition: transform 0.15s ease, background 0.15s ease; -webkit-tap-highlight-color: transparent; }
+.phone-screen .vid-play:hover { background: #B94A1B; transform: translate(-50%, -50%) scale(1.06); }
+.phone-screen .vid-play:focus-visible { outline: 3px solid #B94A1B; outline-offset: 3px; }
+.phone-screen .vid-play svg { width: 32px; height: 32px; margin-left: 4px; display: block; pointer-events: none; }
+.phone-screen .vid-play.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (max-width: 640px) { .phone-screen .vid-play { width: 68px; height: 68px; } }
 </style>
 </head>
 <body>
@@ -727,7 +734,7 @@ html.js-ready .reveal { opacity: 1 !important; translate: none !important; trans
     </div>
     <div class="s-bot-grid">
       <div class="s-bot-card">
-      <div class="phone-wrap"><div class="phone"><div class="phone-screen"><video class="fit-full" controls muted playsinline preload="none" poster="/assets/crm-poster.jpg" src="/assets/crm-demo.mp4" aria-label="Demo video: Krewflo CRM Assistant"></video></div></div></div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-screen"><video class="fit-full" controls muted playsinline preload="none" poster="/assets/crm-poster.jpg" src="/assets/crm-demo.mp4" aria-label="Demo video: Krewflo CRM Assistant"></video><button type="button" class="vid-play" aria-label="Play demo video: Krewflo CRM Assistant"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2z" fill="#fff"/></svg></button></div></div></div>
       <div class="s-bot-copy">
         <h3>CRM Assistant</h3>
         <p>Your client database, one message away.</p>
@@ -735,7 +742,7 @@ html.js-ready .reveal { opacity: 1 !important; translate: none !important; trans
       </div>
     </div>
       <div class="s-bot-card">
-      <div class="phone-wrap"><div class="phone"><div class="phone-screen"><video class="fit-full" controls muted playsinline preload="none" poster="/assets/sched-poster.jpg" src="/assets/sched-demo.mp4" aria-label="Demo video: Krewflo Scheduling Assistant"></video></div></div></div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-screen"><video class="fit-full" controls muted playsinline preload="none" poster="/assets/sched-poster.jpg" src="/assets/sched-demo.mp4" aria-label="Demo video: Krewflo Scheduling Assistant"></video><button type="button" class="vid-play" aria-label="Play demo video: Krewflo Scheduling Assistant"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2z" fill="#fff"/></svg></button></div></div></div>
       <div class="s-bot-copy">
         <h3>Scheduling Assistant</h3>
         <p>Your calendar, handled.</p>
@@ -871,6 +878,19 @@ html.js-ready .reveal { opacity: 1 !important; translate: none !important; trans
   targets.forEach(function (el) { if (!el.classList.contains('is-in')) io.observe(el); });
 })();
 
+</script>
+<script>
+// Big center play button on phone demo videos: click plays; hides while playing; returns on pause/end.
+(function () {
+  document.querySelectorAll('.phone-screen .vid-play').forEach(function (btn) {
+    var v = btn.parentElement.querySelector('video');
+    if (!v) return;
+    function sync() { btn.classList.toggle('is-hidden', !v.paused && !v.ended); }
+    btn.addEventListener('click', function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    ['play', 'playing', 'pause', 'ended'].forEach(function (ev) { v.addEventListener(ev, sync); });
+    sync();
+  });
+})();
 </script>
 </body>
 </html>
