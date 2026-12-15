@@ -300,12 +300,19 @@ a:hover { color: #9E3E15; }
 .ways-intro p { margin: 0; font-size: 18px; line-height: 1.6; color: #3A4650; }
 .ways-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
 .way { border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px; background: #FFFFFF; }
-.way-learn { border: 2px solid #B94A1B; }
-.way-launch { border: 1px solid #E3DFD6; }
+.way-learn { border: 1px solid #E3DFD6; }
+.way-launch { border: 2px solid #2B5C8A; }
+.way .way-badge.way-badge-blue { background: #2B5C8A; }
+.way-annual { border: 1px solid #E3DFD6; }
+.way-annual .way-kicker { color: #1D6A55; }
+.btn-blue { background: #2B5C8A; color: #FFFFFF; box-shadow: 0 3px 0 #1C3F60; }
+.btn-blue:hover { color: #FFFFFF; }
+.way-launch .way-kicker { color: #2B5C8A; }
+@media (min-width: 1180px) { .ways-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .way { padding: 26px 22px; } .way h3 { font-size: 24px; } .way-foot { flex-direction: column; align-items: stretch; } .way-foot .btn { width: 100%; } }
 .way-build { background: #111C24; color: #F6F4EF; border: 0; }
 .way-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .way-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: #B94A1B; height: 26px; display: flex; align-items: center; }
-.way-launch .way-kicker { color: #8E6E22; }
+.way-launch .way-kicker { color: #2B5C8A; }
 .way-build .way-kicker { color: #E07A4A; }
 .way-badge { font-size: 12px; font-weight: 600; color: #FFFFFF; background: #B94A1B; border-radius: 999px; padding: 5px 12px; }
 .way h3 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.02em; }
@@ -691,6 +698,35 @@ html.js-ready .reveal.is-in { opacity: 1; translate: 0; }
   }
 }
 
+/* About (layout A) */
+.pa-wrap{max-width:1200px;margin:0 auto;padding:96px 32px;display:flex;flex-direction:column;gap:48px}
+.pa-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.pa-photo{position:relative}
+.pa-ph{aspect-ratio:4/5;border-radius:16px;background:linear-gradient(160deg,#DCD7CC,#C9C2B4);display:flex;align-items:center;justify-content:center;text-align:center;color:#5E6A73;font-weight:600;font-size:18px;box-shadow:18px 18px 0 #F1E3DA, 0 16px 40px -20px rgba(17,28,36,.35)}
+.pa-ph small{font-weight:400;font-size:14px}
+.pa-copy{display:flex;flex-direction:column;gap:16px}
+.pa-copy h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;line-height:1.06;letter-spacing:-.03em}
+.pa-copy p{margin:0;font-size:18px;line-height:1.65;color:#3A4650}
+.pa-copy .btn-linkedin{align-self:flex-start}
+.pa-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pa-card{background:#F6F4EF;border:1px solid #E3DFD6;border-radius:18px;padding:24px}
+.pa-k{font-size:12px;font-weight:700;letter-spacing:.12em;color:#B94A1B}
+.pa-big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:36px;margin:6px 0 4px;color:#111C24}
+.pa-card p{margin:0;font-size:15px;line-height:1.55;color:#3A4650}
+@media (max-width:820px){.pa-wrap{padding:56px 20px;gap:28px}.pa-row{grid-template-columns:1fr;gap:28px}.pa-cards{grid-template-columns:1fr}.pa-copy h2{font-size:32px}.pa-copy p{font-size:17px}.pa-ph{box-shadow:10px 10px 0 #F1E3DA}}
+.pa-img{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:16px;box-shadow:14px 14px 0 #F1E3DA,0 16px 40px -20px rgba(17,28,36,.35)}
+.pa-row{grid-template-columns:300px minmax(0,1fr)}
+.pa-links{display:flex;flex-wrap:wrap;gap:10px}
+.pa-links a{display:inline-flex;align-items:center;padding:9px 16px;border:1px solid #E3DFD6;border-radius:999px;background:#fff;color:#111C24;font-weight:600;font-size:15px;text-decoration:none}
+.pa-links a:hover{border-color:#B94A1B;color:#B94A1B}
+@media (max-width:820px){.pa-row{grid-template-columns:1fr}.pa-img{max-width:260px;box-shadow:10px 10px 0 #F1E3DA}}
+.pa-links a{gap:8px}
+.pa-ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.pa-ul li{position:relative;padding-left:16px;font-size:15px;line-height:1.45;color:#3A4650}
+.pa-ul li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:#B94A1B}
+.pa-big-sm{font-size:24px;white-space:nowrap;line-height:1.2;margin:8px 0 6px}
+@media (max-width:820px){.pa-big-sm{font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -839,76 +875,67 @@ html.js-ready .reveal.is-in { opacity: 1; translate: 0; }
 <section id="ways">
   <div class="ways-intro">
     <div class="eyebrow">WAYS TO WORK TOGETHER</div>
-    <h2>Let’s see what AI can do for your business.</h2>
-    <p>Whether you’re brand new to AI or already using it, we’ll start with where you’re at. I’ll show you practical tools, help you spot opportunities to save time, and handle the technical work when you’re ready to take things further.</p>
+    <h2>Pick the one that sounds like you.</h2>
+    <p>Clear prices, no guessing. If you’re not sure which fits, book a free call and I’ll tell you.</p>
   </div>
   <div class="ways-grid">
     <div class="way way-learn">
-      <div class="way-top"><span class="way-kicker">01 · LEARN</span><span class="way-badge">Start here</span></div>
-      <h3>AI Education</h3>
-      <p>One-on-one with the owner or manager, or a hands-on workshop with your team.</p>
+      <span class="way-kicker">STRATEGY SESSION</span>
+      <h3>“I need your brain in the room.”</h3>
+      <p>Bring the problem, the idea, or the tool you can’t figure out. We sit down, one-on-one or with your team, and work out what AI can actually do for you.</p>
       <ul class="check-list">
-        <li><span class="check">✓</span>Understand what AI can (and can’t) do for your business</li>
-        <li><span class="check">✓</span>Discover tools that save time on everyday tasks</li>
-        <li><span class="check">✓</span>Get hands-on with AI tools</li>
-        <li><span class="check">✓</span>See live demos of custom AI assistants</li>
+        <li><span class="check">✓</span>2 hours, in person or on Zoom</li>
+        <li><span class="check">✓</span>See what AI can and can’t do for your business</li>
+        <li><span class="check">✓</span>Leave with a clear next step</li>
       </ul>
-      <div class="way-foot"><span class="way-price">$200/hr<span class="way-price-note">2-hour minimum</span><span class="way-credit">Ready for a bot later? Your session fee is credited toward it, up to $400.</span></span><a class="btn btn-primary btn-way btn-shadow" href="#demo">Book a session</a></div>
+      <div class="way-foot"><span class="way-price">$500<span class="way-price-note">2-hour session</span></span><a class="btn btn-primary btn-way btn-shadow" href="#demo">Book a session</a></div>
     </div>
     <div class="way way-launch">
-      <span class="way-kicker">02 · LAUNCH</span>
-      <h3>Ready-made bots</h3>
-      <p>Pick a Krewflo bot from the library. I set it up on your tools and shape it to how you work.</p>
+      <div class="way-top"><span class="way-kicker">AUDIT + SETUP</span><span class="way-badge way-badge-blue">Recommended</span></div>
+      <h3>“Set my business up with AI.”</h3>
+      <p>I look at how your business runs, find where time is going, and set you up so it runs better.</p>
       <ul class="check-list">
-        <li><span class="check">✓</span>CRM Assistant and Scheduling Assistant, with more coming soon</li>
-        <li><span class="check">✓</span>Connected to the tools you already use</li>
-        <li><span class="check">✓</span>A walkthrough so your team knows how to use it</li>
+        <li><span class="check">✓</span>90-minute audit of how your business runs today</li>
+        <li><span class="check">✓</span>2 bots set up and connected to the tools you already use</li>
+        <li><span class="check">✓</span>A walkthrough and 14 days of fixes after launch</li>
       </ul>
-      <div class="way-foot"><span class="way-price">Priced per bot</span><a class="btn btn-go btn-way" href="#bots">See the bots</a></div>
+      <div class="way-foot"><span class="way-price">$2,000<span class="way-price-note">Audit + 2 bots</span></span><a class="btn btn-blue btn-way" href="#demo">Get set up</a></div>
     </div>
-    <div class="way way-build">
-      <span class="way-kicker">03 · BUILD</span>
-      <h3>Custom AI crew</h3>
-      <p>I get into the details of how you work and build agents around it.</p>
+    <div class="way way-annual">
+      <span class="way-kicker">ANNUAL PARTNER</span>
+      <h3>“I want someone in my corner.”</h3>
+      <p>You keep running your business. I’m the tech and AI person you can call on all year.</p>
       <ul class="check-list">
-        <li><span class="check check-on-dark">✓</span>A deep-dive on your systems and processes with you and your team</li>
-        <li><span class="check check-on-dark">✓</span>One custom agent, or a “Krew” that works together</li>
-        <li><span class="check check-on-dark">✓</span>Connected to your CRM, email, calendar, docs, and other programs</li>
-        <li><span class="check check-on-dark">✓</span>Ongoing tune-ups available as your business changes</li>
+        <li><span class="check">✓</span>A 90-minute session with me every month</li>
+        <li><span class="check">✓</span>One bot update or fix each month</li>
+        <li><span class="check">✓</span>Someone who already knows your business</li>
       </ul>
-      <div class="way-foot"><span class="way-price">Starts at $5,000</span><a class="btn btn-gold btn-way" href="#demo">Let’s talk</a></div>
+      <div class="way-foot"><span class="way-price">$650/month<span class="way-price-note">12-month plan, or $7,000 paid in full</span></span><a class="btn btn-go btn-way" href="#demo">Let’s talk</a></div>
+    </div>
+    <div class="way way-build way-custom">
+      <span class="way-kicker">CUSTOM BOTS</span>
+      <h3>“Build me something custom.”</h3>
+      <p>When you need a bot made around exactly how your business works, I plan it, build it, and connect it to your tools.</p>
+      <ul class="check-list">
+        <li><span class="check check-on-dark">✓</span>Planned around how your business runs</li>
+        <li><span class="check check-on-dark">✓</span>Built, tested, and connected to your tools</li>
+        <li><span class="check check-on-dark">✓</span>A walkthrough so your team can use it</li>
+      </ul>
+      <div class="way-foot"><span class="way-price">From $5,000<span class="way-price-note">Custom AI bots</span></span><a class="btn btn-gold btn-way" href="#demo">Let’s talk</a></div>
     </div>
   </div>
 </section>
 
-<section id="about">
-  <div class="about-inner">
-    <div class="about-card">
-      <img src="/assets/ethan.jpg" alt="Ethan Peralta" width="140" height="140">
-      <div class="about-name">Ethan Peralta</div>
-      <div class="about-meta">Krewflo · Ojai, CA</div>
-      <a class="btn-linkedin" href="https://www.linkedin.com/in/ethanpera1ta" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 7v8h2.5v-8zm1.25-4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM11 10v8h2.5v-4.2c0-1.1.3-2 1.6-2s1.4 1 1.4 2.1V18H19v-4.8c0-2.3-.9-3.4-2.9-3.4-1.3 0-2 .6-2.4 1.2V10z"></path></svg>LinkedIn</a>
-    </div>
-    <div class="about-copy">
-      <div class="eyebrow">ABOUT KREWFLO</div>
-      <h2>Built in Ojai to make AI simple for small businesses.</h2>
-      <p>I’m Ethan, from Ojai, California. After working with small business owners at Dell, I realized just how much time goes into the everyday tasks of running a business.</p>
-      <p>I started building AI tools to help with exactly that.</p>
-      <p>My goal is pretty simple: help business owners spend less time behind a computer and more time doing what they do best.</p>
+<section id="about" class="pa"><div class="pa-wrap"><div class="pa-row"><div class="pa-photo"><img class="pa-img" src="/assets/ethan-about.jpg" alt="Ethan Peralta, founder of Krewflo" width="250" height="250"></div><div class="pa-copy"><div class="eyebrow">ABOUT KREWFLO</div>
+      <h2>I make AI simple for small businesses.</h2>
+      <p>I’m Ethan, from Ojai, California. At Dell Technologies, I helped small business owners see where technology was holding them back and what would help them grow.</p>
+      <p>That’s where I saw how much time goes into the everyday tasks of running a business, so I started building AI tools to help with exactly that.</p>
       <p>You don’t have to know anything about AI to get started. I’ll take care of the technical side, show you how it all works, and be here if you ever need help.</p>
-      <div class="pills">
-        <span class="pill">Real Estate agents</span>
-        <span class="pill">Contractors &amp; inspectors</span>
-        <span class="pill">Small business owners</span>
-        <span class="pill">Teams new to AI</span>
-      </div>
-      <div class="about-geo">
-        <span class="geo-pin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B94A1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><strong>Ventura, Santa Barbara &amp; LA counties</strong></span>
-        <span class="about-geo-rest">and remotely anywhere</span>
-      </div>
-    </div>
-  </div>
-</section>
+      <div class="pa-links"><a href="https://www.linkedin.com/in/ethanpera1ta" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 7v8h2.5v-8zm1.25-4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM11 10v8h2.5v-4.2c0-1.1.3-2 1.6-2s1.4 1 1.4 2.1V18H19v-4.8c0-2.3-.9-3.4-2.9-3.4-1.3 0-2 .6-2.4 1.2V10z"/></svg>LinkedIn</a><a href="https://www.instagram.com/krewflo.ai/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg>Instagram</a><a href="https://www.yelp.com/biz/krew-flo-los-angeles" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D32323"/><path fill="#fff" d="M10.6 5.2c.9-.3 1.6.2 1.6 1.1v5.2c0 .7-.8 1-1.2.5L8.1 7.6c-.4-.6-.1-1.3.6-1.6zM14 12.6l3.3-1c.7-.2 1.3.4 1.1 1.1-.2 1-.8 1.9-1.5 2.6-.5.5-1.3.3-1.5-.4l-.8-1.6c-.3-.3-.9-.6-.6-.7zm-.8 2.1l1.8 3c.4.6 0 1.4-.7 1.4-1 0-2-.2-2.8-.7-.6-.3-.6-1.1-.1-1.5l1.8-2.2zm-2.6-1l-3.3 1.4c-.7.3-1.4-.2-1.4-.9 0-.9.3-1.8.7-2.6.3-.6 1.1-.7 1.5-.2l2.5 2.3z"/></svg>Yelp</a></div></div></div><div class="pa-cards">
+      <div class="pa-card"><div class="pa-k">DELL TECHNOLOGIES</div><div class="pa-big">700+</div><ul class="pa-ul"><li>700+ small and medium business accounts</li><li>116% of quota on average</li><li>Microsoft Team Lead</li><li>Completed Dell’s technical server apprenticeship</li></ul></div>
+      <div class="pa-card"><div class="pa-k">EDUCATION</div><div class="pa-big pa-big-sm">Arizona State University</div><ul class="pa-ul"><li>B.A. in Business Communications</li></ul></div>
+      <div class="pa-card"><div class="pa-k">SPEAKING &amp; TRAINING</div><div class="pa-big">AI 101</div><ul class="pa-ul"><li>Led AI trainings for local Real Estate teams</li><li>New-hire trainings at Dell on networking, data center, and AI basics</li></ul></div>
+    </div></div></section>
 
 <section id="demo">
   <div class="demo-card">
