@@ -1099,10 +1099,7 @@ html.js-ready .reveal.is-in { opacity: 1; translate: 0; }
     var el = document.getElementById('bot-rows');
     el.innerHTML = tab.products.map(function (p, i) {
       var on = i === idx;
-      if (p.soon) return '<div class="bot-row is-soon" aria-disabled="true">' +
-        '<span class="play-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>' +
-        '<span class="bot-row-text"><span class="bot-row-name">' + p.name + '</span><span class="bot-row-line">' + p.line + '</span><span class="bot-row-status-m">Coming soon</span></span>' +
-        '<span class="bot-row-status">Coming soon</span></div>';
+      if (p.soon) return '';
       var label = on ? 'Now playing' : 'Watch ›';
       var labelM = on ? 'Now playing ↓' : 'Watch ›';
       return '<button type="button" class="bot-row' + (on ? ' is-on' : '') + '" data-prod="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
