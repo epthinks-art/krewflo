@@ -240,6 +240,9 @@ a:hover { color: #9E3E15; }
 .tab svg { flex: none; }
 .tab.is-soon, .tab.is-soon:hover { background: #EFECE6; color: #8C8A85; border-color: #DCD7CD; box-shadow: none; cursor: not-allowed; transform: none; }
 .tab.is-soon svg { opacity: .55; }
+.bots-grid.is-list { display: block; max-width: 860px; }
+.bots-grid.is-list .bot-list, .bots-grid.is-list .phone-wrap { display: none !important; }
+@media (min-width: 900px) { .bots-grid.is-list .check-list { columns: 2; column-gap: 40px; } .bots-grid.is-list .check-list li { break-inside: avoid; } }
 .soon-tag { display: block; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #8C8A85; margin-top: 2px; }
 .bot-row.is-soon, .bot-row.is-soon:hover { background: #F3F1EC; color: #8C8A85; border-color: #E0DBD1; box-shadow: none; cursor: default; transform: none; }
 .bot-row.is-soon .play-dot { background: #D9D4CA; color: #FFFFFF; }
@@ -1065,10 +1068,11 @@ html.js-ready .reveal.is-in { opacity: 1; translate: 0; }
       { name: 'Inspection-to-Proposal', line: 'Your walkthrough becomes a report and a bid.', video: '/assets/hero-demo.mp4', poster: '/assets/hero-poster.jpg',
         does: ['Turns your on-site talk-through and photos into a report', 'Adds recommendations and pricing from your price sheet', 'Hands you a PDF and an email draft to send yourself'],
         note: NOTE_DEFAULT } ] },
-    { id: 'all', soon: true, label: 'Every business', icon: 'store', products: [ BRIEF,
-      { name: 'Your own bot', line: 'A task you’d love to hand off, built for your tools.',
-        does: ['We pick a task you repeat every week', 'I build a bot around the tools you already use', 'You test it, tweak it, and approve what it sends'],
-        note: NOTE_DEFAULT } ] }
+    { id: 'all', label: 'Every business', icon: 'store', products: [
+      { name: 'Your business assistant', line: 'Connected to your tools and set up around how you work.',
+        tagline: 'What I can set up for your small business.', listOnly: true,
+        does: ['Reply to new leads fast, with drafts you approve', 'Sort your inbox and draft replies', 'Chase overdue invoices', 'Prepare payroll and cash forecasts for your accountant to review', 'Prepare your monthly books for your accountant to close', 'Keep your CRM updated after calls and emails', 'Build a daily call list of who to follow up with', 'Draft quotes and proposals, and flag contracts for your lawyer to review', 'Write job posts and screen applicants', 'Make social posts and send a weekly marketing report'],
+        note: '<strong>I connect it to the tools you already use,</strong> like Gmail, QuickBooks, HubSpot and Square. Nothing sends or gets paid without your OK, and I keep it running for you every month.' } ] }
   ];
   var FAQS = [
     ['Do I need to be good with technology?', 'No. If you can send a text or an email, you can do this. I set everything up, walk you through it step by step, and I’m a phone call away if you get stuck.'],
@@ -1123,6 +1127,7 @@ html.js-ready .reveal.is-in { opacity: 1; translate: 0; }
   }
   function renderDoes() {
     var p = currentProduct();
+    document.querySelector('.bots-grid').classList.toggle('is-list', !!p.listOnly);
     document.getElementById('bot-name').textContent = p.name;
     document.getElementById('vid-ph-name').textContent = p.name;
     var tag = document.getElementById('bot-tagline');
