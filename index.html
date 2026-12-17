@@ -783,6 +783,17 @@ a.rv-g:hover { color: #B94A1B; text-decoration: underline; text-underline-offset
 /* About preview: pivot line */
 .pa-copy p.pa-turn{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:24px;line-height:1.25;letter-spacing:-.015em;color:#111C24}
 @media (max-width:600px){.pa-copy p.pa-turn{font-size:21px}}
+
+/* My philosophy (preview mockup) */
+.ph-band{background:#FFFFFF;border-top:1px solid #E3DFD6;border-bottom:1px solid #E3DFD6}
+.ph-inner{max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-direction:column;gap:18px;text-align:left}
+.ph-inner h2{margin:0 0 10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:48px;line-height:1.05;letter-spacing:-.03em;color:#111C24}
+.ph-inner p{margin:0;max-width:1000px;font-size:19px;line-height:1.65;color:#3A4650}
+.ph-inner p.ph-close{margin-top:14px;max-width:1021px;padding-left:18px;border-left:3px solid #B94A1B;font-size:22px;line-height:1.5;font-weight:500;color:#111C24}
+@media (min-width:821px){.ph-inner h2{white-space:nowrap}}
+@media (max-width:900px) and (min-width:821px){.ph-inner h2{white-space:normal}}
+@media (max-width:900px) and (min-width:601px){.ph-inner{padding-left:24px;padding-right:24px}}
+@media (max-width:820px){.ph-inner{padding:56px 20px;gap:14px}.ph-inner h2{margin-bottom:4px;font-size:34px;line-height:1.06}.ph-inner p{font-size:17px}.ph-inner p.ph-close{margin-top:8px;font-size:18px;padding-left:16px;line-height:1.55;max-width:none}.ph-inner p{max-width:none}}
 </style>
 </head>
 <body>
@@ -922,6 +933,16 @@ a.rv-g:hover { color: #B94A1B; text-decoration: underline; text-underline-offset
   </div>
 </section>
 <!-- REVIEWS END -->
+
+<section class="ph-band" id="philosophy" aria-labelledby="ph-title">
+  <div class="ph-inner">
+    <div class="eyebrow">MY PHILOSOPHY</div>
+    <h2 id="ph-title">AI should give you more time to be human.</h2>
+    <p>The businesses that learn to work alongside AI will have a real advantage. That’s not because they replace people. It’s because they give people their time back.</p>
+    <p>But I don’t believe in automating everything. AI needs direction, human judgment, and oversight. Knowing when not to use it is just as important as knowing when to use it. You should always remain in control.</p>
+    <p class="ph-close">Let AI handle the work behind the scenes, so you can focus on your customers, your relationships, and your life outside of work.</p>
+  </div>
+</section>
 
 <section id="ways">
   <div class="ways-intro">
