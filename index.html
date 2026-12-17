@@ -774,6 +774,12 @@ html.js-ready .reveal.is-in { opacity: 1; translate: 0; }
   .rv-track:has(> .rv-card:nth-child(3)) .rv-card { flex-basis: 82%; max-width: 82%; padding: 24px 20px 22px; }
   .rv-track:has(> .rv-card:nth-child(3)) .rv-quote { font-size: 17px; }
 }
+/* Review card links */
+a.rv-g { color: #3A4650; text-decoration: none; border-radius: 6px; padding: 2px 4px; margin: -2px -4px; }
+a.rv-g:hover { color: #B94A1B; text-decoration: underline; text-underline-offset: 3px; }
+.rv-read { align-self: flex-start; margin-top: 10px; font-size: 14px; font-weight: 600; color: #B94A1B; text-decoration: underline; text-decoration-color: #E3C3B3; text-underline-offset: 3px; }
+.rv-read:hover { color: #9E3E15; text-decoration-color: #9E3E15; }
+.rv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -905,9 +911,9 @@ html.js-ready .reveal.is-in { opacity: 1; translate: 0; }
     <div class="rv-head"><div class="eyebrow">REVIEWS</div><h2 id="rv-title">What clients say</h2></div>
     <div class="rv-track">
       <figure class="rv-card">
-        <div class="rv-top"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="rv-g"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.7 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7.7-6c-2.1 1.4-4.7 2.3-7.8 2.3-6.3 0-11.6-3.9-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Google Review</span></div>
+        <div class="rv-top"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><a class="rv-g" href="https://www.google.com/maps?cid=517464672108242035" target="_blank" rel="noopener noreferrer" aria-label="Google Review: see Krewflo's reviews on Google (opens in a new tab)"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.7 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7.7-6c-2.1 1.4-4.7 2.3-7.8 2.3-6.3 0-11.6-3.9-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Google Review</a></div>
         <blockquote class="rv-quote">“I am NOT a techy person, yet I was able to start using these tools immediately. I estimate they're already saving me over 10 hours a week. Tasks that used to take me or my Operations Manager 30 minutes now take less than a minute. My AI bot does the work, and I approve the final product... I called, he came, he listened, he set me up, and I started using it.”</blockquote>
-        <figcaption class="rv-by"><span class="rv-name">Hey-Ojai &amp; Ventura Real Estate Group</span><span class="rv-role">Real Estate Broker · Ojai</span></figcaption>
+        <figcaption class="rv-by"><span class="rv-name">Hey-Ojai &amp; Ventura Real Estate Group</span><span class="rv-role">Real Estate Broker · Ojai</span><a class="rv-read" href="https://www.google.com/maps?cid=517464672108242035" target="_blank" rel="noopener noreferrer">Read on Google <span aria-hidden="true">→</span><span class="rv-sr"> (opens in a new tab)</span></a></figcaption>
       </figure>
     </div>
   </div>
