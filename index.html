@@ -197,8 +197,8 @@ a:hover { color: #9E3E15; }
 .btn-card { height: 52px; padding: 0 24px; border-radius: 14px; font-size: 16px; }
 .btn-go { background: #1D6A55; color: #FFFFFF; box-shadow: 0 3px 0 #134B3C; }
 .btn-go:hover { color: #FFFFFF; }
-.btn-gold { background: #E3B04B; color: #111C24; box-shadow: 0 3px 0 #A97F2C; }
-.btn-gold:hover { color: #111C24; }
+.btn-gold { background: linear-gradient(180deg, #EBD5A2 0%, #E2C78E 100%); color: #0C0D10; box-shadow: 0 2px 0 #9C834F, inset 0 1px 0 rgba(255,255,255,.45); }
+.btn-gold:hover { color: #0C0D10; }
 .btn-way { height: 48px; padding: 0 20px; border-radius: 12px; font-size: 15px; white-space: nowrap; }
 .btn-menu { width: 44px; height: 44px; border-radius: 12px; border: 2px solid #C9C3B7; background: #FFFFFF; color: #111C24; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 .btn-menu .icon-close { display: none; }
@@ -321,21 +321,32 @@ a:hover { color: #9E3E15; }
 .btn-blue:hover { color: #FFFFFF; }
 .way-launch .way-kicker { color: #2B5C8A; }
 @media (min-width: 1180px) { .ways-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .way { padding: 26px 22px; } .way h3 { font-size: 24px; } .way-foot { flex-direction: column; align-items: stretch; } .way-foot .btn { width: 100%; } }
-.way-build { background: #111C24; color: #F6F4EF; border: 0; }
+.way-build {
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.045) 50%, rgba(255,255,255,0) 62%),
+    radial-gradient(120% 70% at 0% 0%, rgba(226,199,142,.10) 0%, rgba(255,255,255,0) 55%),
+    linear-gradient(160deg, #14151A 0%, #0C0D10 100%);
+  color: #F6F4EF;
+  border: 1px solid rgba(224,198,140,.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 22px 44px -26px rgba(0,0,0,.7);
+  overflow: hidden;
+}
 .way-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .way-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: #B94A1B; height: 26px; display: flex; align-items: center; }
 .way-launch .way-kicker { color: #2B5C8A; }
-.way-build .way-kicker { color: #E07A4A; }
+.way-build .way-kicker { color: #E2C78E; letter-spacing: 0.16em; }
 .way-badge { font-size: 12px; font-weight: 600; color: #FFFFFF; background: #B94A1B; border-radius: 999px; padding: 5px 12px; }
 .way h3 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.02em; }
 .way p { margin: 0; font-size: 16px; line-height: 1.55; color: #3A4650; }
-.way-build p { color: #CFC9BD; }
+.way-build p { color: #C9C7C1; }
 .way .check-list { gap: 10px; font-size: 15px; line-height: 1.45; color: inherit; }
 .way-foot { margin-top: auto; padding-top: 18px; border-top: 1px solid #E3DFD6; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-.way-build .way-foot { border-top-color: #3A4650; }
+.way-build .way-foot { border-top-color: rgba(224,198,140,.35); }
 .way-price { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.2; }
 .way-price-note { display: block; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; font-weight: 600; margin-top: 3px; color: #3A4650; }
-.way-build .way-price-note { color: #CFC9BD; }
+.way-build .way-price-note { color: #C9C7C1; }
+.way-build .way-price { color: #F6F4EF; }
+.way-build .check-on-dark { color: #E2C78E; }
 .way-credit { display: block; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; font-weight: 400; line-height: 1.45; margin-top: 6px; color: #3A4650; max-width: 230px; }
 
 /* About */
@@ -623,12 +634,22 @@ html { scroll-padding-top: 80px; }
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.way-build::before, .demo-card::before {
+.demo-card::before {
   background: radial-gradient(520px circle at var(--mx,50%) var(--my,50%), rgba(224,122,74,.22), transparent 62%);
 }
-.way-build::after, .demo-card::after {
+.way-build::before {
+  background: radial-gradient(520px circle at var(--mx,50%) var(--my,50%), rgba(226,199,142,.16), transparent 62%);
+}
+.demo-card::after {
   padding: 1px;
   background: radial-gradient(380px circle at var(--mx,50%) var(--my,50%), rgba(224,122,74,.95), rgba(224,122,74,.22) 42%, transparent 68%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.way-build::after {
+  padding: 1px;
+  background: radial-gradient(380px circle at var(--mx,50%) var(--my,50%), rgba(235,213,162,.95), rgba(226,199,142,.25) 42%, transparent 68%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -647,7 +668,7 @@ html { scroll-padding-top: 80px; }
   .btn-secondary:hover { box-shadow: 0 5px 0 #C9C3B7, 0 12px 24px -12px rgba(17,28,36,.25); border-color: #BDB6A8; }
   .btn-light:hover { box-shadow: 0 5px 0 #8B979F, 0 12px 24px -12px rgba(0,0,0,.35); }
   .btn-go:hover { box-shadow: 0 5px 0 #134B3C, 0 12px 24px -12px rgba(29,106,85,.55); }
-  .btn-gold:hover { box-shadow: 0 5px 0 #A97F2C, 0 12px 24px -12px rgba(227,176,75,.6); }
+  .btn-gold:hover { background: linear-gradient(180deg, #F1DEB0 0%, #E8CF9A 100%); box-shadow: 0 4px 0 #9C834F, 0 12px 24px -12px rgba(226,199,142,.55); }
   .btn-menu:hover { border-color: #B94A1B; }
   .btn-linkedin:hover { transform: translateY(-1px); }
   .chip:hover { border-color: #B94A1B; }
@@ -665,7 +686,7 @@ html { scroll-padding-top: 80px; }
   .how-card:hover::before, .how-card:hover::after,
   .about-card:hover::before, .about-card:hover::after,
   .demo-card:hover::before, .demo-card:hover::after { opacity: 1; }
-  .way-build:hover { box-shadow: 0 28px 56px -24px rgba(224,122,74,.4), 0 0 0 1px rgba(224,122,74,.28); }
+  .way-build:hover { border-color: rgba(224,198,140,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 28px 56px -24px rgba(0,0,0,.75), 0 0 0 1px rgba(226,199,142,.22); }
   .demo-card:hover { box-shadow: 0 28px 56px -28px rgba(224,122,74,.35); }
   .how-step:hover { background: rgba(185,74,27,.05); }
 
