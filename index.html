@@ -807,6 +807,41 @@ a.rv-g { color: #3A4650; text-decoration: none; border-radius: 6px; padding: 2px
 a.rv-g:hover { color: #B94A1B; text-decoration: underline; text-underline-offset: 3px; }
 .rv-read { align-self: flex-start; margin-top: 10px; font-size: 14px; font-weight: 600; color: #B94A1B; text-decoration: underline; text-decoration-color: #E3C3B3; text-underline-offset: 3px; }
 .rv-read:hover { color: #9E3E15; text-decoration-color: #9E3E15; }
+/* ===== Reviews carousel (mobile <= 760px now; to enable on desktop later, move these rules out of the media query) ===== */
+.rv-controls { display: none; }
+@media (max-width: 760px) {
+  .rv-track,
+  .rv-track:has(> .rv-card:nth-child(2)):not(:has(> .rv-card:nth-child(3))) {
+    flex-direction: row; justify-content: flex-start; align-items: stretch;
+    gap: 14px; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; -ms-overflow-style: none;
+    margin: -10px -20px; padding: 10px 20px 18px; scroll-padding-inline: 20px;
+    overscroll-behavior-x: contain;
+    contain: paint; /* keeps the off-screen cards from widening the document scroll area */
+  }
+  .rv-track::-webkit-scrollbar { display: none; }
+  .rv-track > .rv-card,
+  .rv-track:has(> .rv-card:nth-child(2)):not(:has(> .rv-card:nth-child(3))) .rv-card {
+    flex: 0 0 calc(100% - 36px); width: auto; max-width: none; scroll-snap-align: start; scroll-snap-stop: always;
+  }
+  .rv-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: -4px; }
+  .rv-arrow { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #E3DFD6; background: #FFFFFF; color: #111C24; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; box-shadow: 0 6px 16px rgba(17, 28, 36, 0.06); transition: opacity .2s, border-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+  .rv-arrow:hover:not(:disabled) { border-color: #B94A1B; color: #B94A1B; }
+  .rv-arrow:focus-visible { outline: 2px solid #B94A1B; outline-offset: 2px; }
+  .rv-arrow:disabled { opacity: .35; cursor: default; box-shadow: none; }
+  .rv-arrow svg { width: 18px; height: 18px; }
+  .rv-pager { display: inline-flex; align-items: center; gap: 12px; min-width: 96px; justify-content: center; }
+  .rv-dots { display: inline-flex; align-items: center; gap: 2px; }
+  .rv-dot { width: 28px; height: 44px; border: 0; background: transparent; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
+  .rv-dot span { display: block; width: 8px; height: 8px; border-radius: 999px; background: #C9C3B7; transition: width .25s, background .25s; }
+  .rv-dot[aria-current="true"] span { width: 22px; background: #B94A1B; }
+  .rv-dot:focus-visible { outline: 2px solid #B94A1B; outline-offset: -6px; border-radius: 8px; }
+  .rv-count { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: #3A4650; letter-spacing: .04em; white-space: nowrap; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .rv-track { scroll-behavior: auto; }
+}
 .rv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* About preview: pivot line */
 .pa-copy p.pa-turn{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:24px;line-height:1.25;letter-spacing:-.015em;color:#111C24}
@@ -951,7 +986,7 @@ a.rv-g:hover { color: #B94A1B; text-decoration: underline; text-underline-offset
 <section class="rv" id="reviews" aria-labelledby="rv-title">
   <div class="rv-inner">
     <div class="rv-head"><div class="eyebrow">REVIEWS</div><h2 id="rv-title">What clients say</h2></div>
-    <div class="rv-track">
+    <div class="rv-track" id="rv-track" role="region" aria-roledescription="carousel" aria-label="Client reviews">
       <figure class="rv-card">
         <div class="rv-top"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><a class="rv-g" href="https://www.google.com/maps?cid=517464672108242035" target="_blank" rel="noopener noreferrer" aria-label="Google Review: see Krewflo's reviews on Google (opens in a new tab)"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.7 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7.7-6c-2.1 1.4-4.7 2.3-7.8 2.3-6.3 0-11.6-3.9-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Google Review</a></div>
         <blockquote class="rv-quote">“I am NOT a techy person, yet I was able to start using these tools immediately. I estimate they're already saving me over 10 hours a week. Tasks that used to take me or my Operations Manager 30 minutes now take less than a minute. My AI bot does the work, and I approve the final product... I called, he came, he listened, he set me up, and I started using it.”</blockquote>
@@ -962,6 +997,11 @@ a.rv-g:hover { color: #B94A1B; text-decoration: underline; text-underline-offset
         <blockquote class="rv-quote">“Ethan’s training opened my eyes to new ways to use AI in my role, from creating social media content to drafting communications and handling marketing and admin tasks. Our team came in with very different experience levels, and he explained everything so all of us walked away with something useful. He tailored it to our business, built us a custom AI bot, and checked in afterward. I’d highly recommend Ethan, whether you’re just starting with AI or already using it.”</blockquote>
         <figcaption class="rv-by"><span class="rv-name">Brooke Weston</span><span class="rv-role">Operations Manager, top-producing Real&nbsp;Estate team · Ojai,&nbsp;CA</span><a class="rv-read" href="https://www.google.com/maps?cid=517464672108242035" target="_blank" rel="noopener noreferrer">Read on Google <span aria-hidden="true">→</span><span class="rv-sr"> (opens in a new tab)</span></a></figcaption>
       </figure>
+    </div>
+    <div class="rv-controls" aria-label="Review carousel controls">
+      <button type="button" class="rv-arrow rv-prev" aria-label="Previous review" aria-controls="rv-track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="rv-pager"><div class="rv-dots" role="group" aria-label="Choose a review"></div><span class="rv-count" aria-live="polite">1 / 2</span></div>
+      <button type="button" class="rv-arrow rv-next" aria-label="Next review" aria-controls="rv-track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
@@ -1625,6 +1665,60 @@ a.rv-g:hover { color: #B94A1B; text-decoration: underline; text-underline-offset
     requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
+})();
+</script>
+<script>
+/* Reviews carousel controls (visible only where the track scrolls horizontally, currently <= 760px).
+   Buttons/dots scroll the snap track; swiping updates the active dot, counter, and disabled arrows. */
+(function () {
+  var track = document.getElementById('rv-track');
+  var controls = document.querySelector('.rv-controls');
+  if (!track || !controls) return;
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.rv-card'));
+  if (cards.length < 2) return;
+  var prev = controls.querySelector('.rv-prev'), next = controls.querySelector('.rv-next');
+  var dotsWrap = controls.querySelector('.rv-dots'), count = controls.querySelector('.rv-count');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var dots = cards.map(function (card, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rv-dot';
+    b.setAttribute('aria-label', 'Go to review ' + (i + 1) + ' of ' + cards.length);
+    b.innerHTML = '<span aria-hidden="true"></span>';
+    b.addEventListener('click', function () { goTo(i); });
+    dotsWrap.appendChild(b);
+    return b;
+  });
+  function pad() { return parseFloat(getComputedStyle(track).paddingLeft) || 0; }
+  function target(i) {
+    var x = cards[i].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft - pad();
+    return Math.max(0, Math.min(x, track.scrollWidth - track.clientWidth));
+  }
+  function current() {
+    var best = 0, bd = Infinity, sl = track.scrollLeft;
+    if (sl >= track.scrollWidth - track.clientWidth - 2) return cards.length - 1;
+    for (var i = 0; i < cards.length; i++) { var d = Math.abs(target(i) - sl); if (d < bd - 1) { bd = d; best = i; } }
+    return best;
+  }
+  function update() {
+    var i = current();
+    dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    count.textContent = (i + 1) + ' / ' + cards.length;
+    prev.disabled = i === 0;
+    next.disabled = i === cards.length - 1;
+  }
+  function goTo(i) {
+    i = Math.max(0, Math.min(i, cards.length - 1));
+    track.scrollTo({ left: target(i), behavior: reduce.matches ? 'auto' : 'smooth' });
+  }
+  prev.addEventListener('click', function () { goTo(current() - 1); });
+  next.addEventListener('click', function () { goTo(current() + 1); });
+  var ticking = false;
+  track.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 </body>
