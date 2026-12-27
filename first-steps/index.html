@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Answer 10 short questions about your week and see your top three time-wasters, based only on the hours you enter. A Krewflo tool.">
+<link rel="icon" href="favicon.png" type="image/png">
+<title>Where do you spend the most time? | Krewflo</title>
+<link rel="canonical" href="https://krewflo.com/first-steps/">
+<style>
+  :root{
+    --ink:#111C24; --body:#3A4650; --orange:#B94A1B; --orange-dark:#9E3E15;
+    --cream:#F6F4EF; --line:#E3DFD6; --line2:#C9C3B7; --white:#fff; --err:#A3231B; --errbg:#FBEAE7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.5;overflow-x:hidden}
+  h1,h2,h3{font-family:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif;line-height:1.2;margin:0 0 .5em}
+  .preview-bar{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:6px 12px}
+  header.site{background:var(--white);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:10px}
+  header.site img{height:34px;width:auto;display:block}
+  header.site .site-logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+  header.site span{font-weight:700;font-size:20px;letter-spacing:.2px}
+  main{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:28px}
+  h1{font-size:34px}
+  .lede{color:var(--body);margin:0 0 8px}
+  .hint{color:var(--body);font-size:15px;margin:0 0 20px}
+  ol.qs{list-style:none;padding:0;margin:0;counter-reset:q}
+  ol.qs li{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:1fr 150px;gap:8px 20px;align-items:center;counter-increment:q}
+  ol.qs li label{font-weight:500;display:block}
+  ol.qs li label::before{content:counter(q) ". ";color:var(--orange);font-weight:700}
+  .unit{font-size:14px;color:var(--body);display:block;margin-top:2px}
+  .field{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+  .field input{width:100px;font-size:18px;padding:10px 12px;border:2px solid var(--line2);border-radius:10px;text-align:right;font-family:inherit;color:var(--ink);background:#fff;min-height:48px}
+  .field input:focus{outline:3px solid #E9A27F;border-color:var(--orange)}
+  .field input.invalid{border-color:var(--err);background:var(--errbg)}
+  .field .hrs{color:var(--body);font-size:15px;min-width:38px}
+  .err{grid-column:1 / -1;color:var(--err);font-size:15px;margin:0;font-weight:500}
+  .summary-err{background:var(--errbg);border:1px solid var(--err);color:var(--err);border-radius:10px;padding:12px 14px;margin:0 0 16px;font-weight:500}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  button,.btn{font-family:inherit;font-size:17px;font-weight:600;border-radius:999px;padding:13px 24px;min-height:48px;cursor:pointer;border:2px solid var(--orange);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;line-height:1.2}
+  .primary{background:var(--orange);color:#fff}
+  .primary:hover{background:var(--orange-dark);border-color:var(--orange-dark)}
+  .secondary{background:#fff;color:var(--orange)}
+  .secondary:hover{background:var(--cream)}
+  [hidden]{display:none !important}
+  ol.top{list-style:none;padding:0;margin:12px 0 0}
+  ol.top li{display:grid;grid-template-columns:52px 1fr auto;gap:6px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+  .rank{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+  .tname{font-weight:600;font-size:19px}
+  .thours{font-weight:700;font-size:19px;white-space:nowrap}
+  .bar{grid-column:2 / -1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--orange)}
+  .tied{font-size:14px;color:var(--body);font-weight:500;margin-left:6px}
+  .note{background:var(--cream);border-left:4px solid var(--orange);padding:10px 14px;border-radius:6px;margin:16px 0 0;color:var(--body)}
+  .estimate{margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+  .estimate h3{font-size:20px}
+  .estimate dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
+  .estimate dt{color:var(--body)}
+  .estimate dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}
+  .estimate p{font-size:15px;color:var(--body);margin:12px 0 0}
+  .all{margin-top:20px}
+  .all summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:44px}
+  .all table{width:100%;border-collapse:collapse;font-size:16px}
+  .all td{padding:8px 4px;border-top:1px solid var(--line)}
+  .all td:last-child{text-align:right;white-space:nowrap}
+  .intro-field{margin:0 0 18px}
+  .intro-field label{display:block;font-weight:600;margin:0 0 6px}
+  .intro-field input{width:100%;max-width:420px;font-size:18px;padding:11px 12px;border:2px solid var(--line2);border-radius:10px;font-family:inherit;color:var(--ink);background:#fff;min-height:48px}
+  .intro-field input:focus{outline:3px solid #E9A27F;border-color:var(--orange)}
+  .intro-field input.invalid{border-color:var(--err);background:var(--errbg)}
+  .intro-field .err{margin:6px 0 0}
+  .privacy{font-size:15px;color:var(--body);margin:14px 0 0}
+  .privacy a{color:#B94A1B;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .privacy a:hover{color:#9E3E15}
+  #results-title,#form-title,#intro-title{overflow-wrap:anywhere}
+  #quiz-greeting{overflow-wrap:anywhere}
+  .send-status{margin:20px 0 0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--cream);color:var(--body);font-size:15px}
+  .send-status.ok{border-color:#1D6A55;background:#EAF4F0;color:#164E3F}
+  .send-status.fail{border-color:var(--err);background:var(--errbg);color:var(--err)}
+  .send-status p{margin:0}
+  /* Keep room for the retry button so the buttons below do not jump up under a finger when a retry succeeds. */
+  .send-status.reserve{min-height:128px}
+  .send-status button{margin-top:10px;font-size:16px;padding:10px 20px;min-height:44px}
+  .preview-note{background:#FFF6E5;border:1px solid #E0B15A;color:#5A3E00;border-radius:10px;padding:10px 14px;font-size:15px;margin:14px 0 0}
+  .cta{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);color:var(--body)}
+  footer{text-align:center;color:var(--body);font-size:14px;padding:20px}
+  @media (max-width:600px){
+    body{font-size:16px}
+    main{padding:18px 12px 40px}
+    .card{padding:20px 16px;border-radius:12px}
+    h1{font-size:27px}
+    ol.qs li{grid-template-columns:1fr;gap:8px}
+    .field{justify-content:flex-start}
+    .field input{width:120px;text-align:left}
+    .actions button,.actions .btn{width:100%}
+    ol.top li{grid-template-columns:44px 1fr auto;gap:4px 10px}
+    .tname,.thours{font-size:17px}
+    .estimate dl{grid-template-columns:1fr auto}
+  }
+</style>
+</head>
+<body>
+<header class="site"><a class="site-logo" href="/" aria-label="Krewflo home"><img src="krewflo-logo.png" alt="Krewflo logo"><span>Krewflo</span></a></header>
+<main>
+  <section id="intro-view" class="card" aria-labelledby="intro-title">
+    <h1 id="intro-title">Where do you spend the most time?</h1>
+    <p class="lede">Answer 10 short questions about a typical week and see your top three time-wasters.</p>
+    <p class="hint">First, tell us who you are. Then you'll answer the questions.</p>
+    <div id="intro-summary-err" class="summary-err" role="alert" hidden></div>
+    <form id="intro" novalidate>
+      <div class="intro-field">
+        <label for="first-name">First name</label>
+        <input id="first-name" name="first-name" type="text" autocomplete="given-name" aria-describedby="first-name-err">
+        <p class="err" id="first-name-err" hidden></p>
+      </div>
+      <div class="intro-field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="email-err">
+        <p class="err" id="email-err" hidden></p>
+      </div>
+      <div class="actions">
+        <button type="submit" class="primary" id="start-quiz">Start the quiz</button>
+      </div>
+      <p class="privacy">When you finish the quiz, your first name, email, all 10 answers, your top time-wasters, and your totals are sent to Krewflo by email. Nothing is sent when you fill in this step. <a href="../privacy.html">Privacy</a></p>
+    </form>
+  </section>
+
+  <section id="form-view" class="card" aria-labelledby="form-title" hidden>
+    <h1 id="form-title"><span id="quiz-greeting"></span>Where does your week go?</h1>
+    <p class="lede">Answer 10 short questions about a typical week. For each task, enter about how many hours you spend on it.</p>
+    <p class="hint">Use numbers only, like 3 or 1.5. Leave a box blank if you spend no time on it (a blank counts as 0). You can come back and change any answer.</p>
+    <div id="summary-err" class="summary-err" role="alert" hidden></div>
+    <form id="quiz" novalidate>
+      <ol class="qs" id="qlist"></ol>
+      <div class="actions">
+        <button type="submit" class="primary" id="see-results">See my top 3 time-wasters</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="results-view" class="card" aria-labelledby="results-title" hidden>
+    <h1 id="results-title" tabindex="-1">Your top time-wasters</h1>
+    <div id="results-body"></div>
+    <div id="send-status" class="send-status" role="status" aria-live="polite" hidden></div>
+    <div class="actions">
+      <button type="button" class="secondary" id="change">Change my answers</button>
+      <button type="button" class="secondary" id="restart">Start over</button>
+    </div>
+    <div class="cta">
+      <p>Want a second set of eyes on where your week goes? A free 30-minute call is a no-pressure way to talk it through.</p>
+      <a class="btn primary" id="book" href="https://calendar.app.google/hmKZDJ1jAxpxBB45A" target="_blank" rel="noopener">Book a Free Call</a>
+    </div>
+  </section>
+</main>
+<footer id="site-footer">© 2026 Krewflo LLC · All rights reserved</footer>
+
+<script>
+(function(){
+  var TASKS = [
+    {key:"email", q:"In a typical week, how many hours do you spend reading, writing, and answering email?", name:"Email"},
+    {key:"scheduling", q:"In a typical week, how many hours do you spend scheduling, booking, or rescheduling appointments and meetings?", name:"Scheduling appointments and meetings"},
+    {key:"invoicing", q:"In a typical week, how many hours do you spend creating and sending invoices, and following up on payments?", name:"Invoicing and payments"},
+    {key:"followups", q:"In a typical week, how many hours do you spend following up with customers or leads?", name:"Following up with customers or leads"},
+    {key:"data_entry", q:"In a typical week, how many hours do you spend typing or copying information into spreadsheets, forms, or other software?", name:"Data entry"},
+    {key:"social", q:"In a typical week, how many hours do you spend making or posting social media content?", name:"Social media posts"},
+    {key:"quotes", q:"In a typical week, how many hours do you spend writing quotes, estimates, or proposals?", name:"Quotes, estimates, and proposals"},
+    {key:"payroll", q:"In a typical week, how many hours do you spend preparing payroll, timesheets, or staff hours?", name:"Payroll and timesheet prep"},
+    {key:"customer_questions", q:"In a typical week, how many hours do you spend answering customer questions by phone, text, or chat?", name:"Answering customer questions"},
+    {key:"reports", q:"In a typical week, how many hours do you spend putting together reports or summaries?", name:"Reports and summaries"}
+  ];
+
+  var list = document.getElementById("qlist");
+  TASKS.forEach(function(t, i){
+    var li = document.createElement("li");
+    li.innerHTML =
+      '<label for="h' + i + '">' + t.q + '</label>' +
+      '<div class="field"><input id="h' + i + '" name="h' + i + '" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e' + i + '"><span class="hrs">hours</span></div>' +
+      '<p class="err" id="e' + i + '" hidden></p>';
+    list.appendChild(li);
+  });
+
+  var introView = document.getElementById("intro-view");
+  var introForm = document.getElementById("intro");
+  var nameInput = document.getElementById("first-name");
+  var emailInput = document.getElementById("email");
+  var introSummary = document.getElementById("intro-summary-err");
+  var visitor = {firstName: "", email: ""};
+
+  function setFieldError(inp, errId, msg){
+    var e = document.getElementById(errId);
+    if (msg){ inp.classList.add("invalid"); inp.setAttribute("aria-invalid","true"); e.hidden = false; e.textContent = msg; }
+    else { inp.classList.remove("invalid"); inp.removeAttribute("aria-invalid"); e.hidden = true; e.textContent = ""; }
+  }
+  function checkName(){
+    var v = nameInput.value.trim();
+    if (!v) return "Please enter your first name.";
+    if (v.length > 60) return "Please enter a first name under 60 characters.";
+    return "";
+  }
+  function checkEmail(){
+    var v = emailInput.value.trim();
+    if (!v) return "Please enter your email.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Please enter an email that looks like name@example.com.";
+    return "";
+  }
+  introForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nErr = checkName(), eErr = checkEmail();
+    setFieldError(nameInput, "first-name-err", nErr);
+    setFieldError(emailInput, "email-err", eErr);
+    if (nErr || eErr){
+      introSummary.hidden = false;
+      introSummary.textContent = (nErr && eErr) ? "Please fix your first name and email to start the quiz."
+        : (nErr ? "Please fix your first name to start the quiz." : "Please fix your email to start the quiz.");
+      (nErr ? nameInput : emailInput).focus();
+      return;
+    }
+    introSummary.hidden = true;
+    visitor.firstName = nameInput.value.trim().replace(/\s+/g, " ");
+    visitor.email = emailInput.value.trim();
+    document.getElementById("quiz-greeting").textContent = "Hi " + visitor.firstName + ". ";
+    introView.hidden = true;
+    formView.hidden = false;
+    window.scrollTo(0, 0);
+  });
+  [[nameInput, "first-name-err", checkName], [emailInput, "email-err", checkEmail]].forEach(function(t){
+    t[0].addEventListener("input", function(){
+      if (t[0].classList.contains("invalid") && !t[2]()){
+        setFieldError(t[0], t[1], "");
+        if (!introForm.querySelector("input.invalid")) introSummary.hidden = true;
+      }
+    });
+  });
+
+  var form = document.getElementById("quiz");
+  var formView = document.getElementById("form-view");
+  var resultsView = document.getElementById("results-view");
+  var summaryErr = document.getElementById("summary-err");
+
+  function input(i){ return document.getElementById("h" + i); }
+
+  // Returns {ok:true, value:number} or {ok:false, msg:string}. Blank = 0.
+  function parseHours(raw){
+    var s = String(raw == null ? "" : raw).trim();
+    if (s === "") return {ok:true, value:0, blank:true};
+    if (/^-/.test(s)) return {ok:false, msg:"Please enter 0 or more hours. Hours can't be negative."};
+    if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, "");
+    if (/^\d*,\d+$/.test(s)) return {ok:false, msg:"Please use a dot for decimals, like 1.5."};
+    if (!/^(\d+(\.\d*)?|\.\d+)$/.test(s)) return {ok:false, msg:"Please enter hours as a number, like 3 or 1.5."};
+    var n = Number(s);
+    if (!isFinite(n)) return {ok:false, msg:"Please enter hours as a number, like 3 or 1.5."};
+    if (s.replace(".", "").length > 9) return {ok:false, msg:"That number is too long. Please enter hours as a number, like 3 or 1.5."};
+    return {ok:true, value:n, blank:false};
+  }
+
+  function round(n){ return Math.round(n * 1000) / 1000; }
+  function fmt(n){
+    n = round(n);
+    var s = n.toLocaleString("en-US", {maximumFractionDigits:3});
+    return s + (n === 1 ? " hour" : " hours");
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  function validateAll(){
+    var values = [], bad = [];
+    for (var i = 0; i < TASKS.length; i++){
+      var inp = input(i), e = document.getElementById("e" + i);
+      var r = parseHours(inp.value);
+      if (r.ok){
+        inp.classList.remove("invalid"); inp.removeAttribute("aria-invalid");
+        e.hidden = true; e.textContent = "";
+        values.push(r.value);
+      } else {
+        inp.classList.add("invalid"); inp.setAttribute("aria-invalid", "true");
+        e.hidden = false; e.textContent = r.msg;
+        bad.push(i); values.push(null);
+      }
+    }
+    if (bad.length){
+      summaryErr.hidden = false;
+      summaryErr.textContent = bad.length === 1
+        ? "Question " + (bad[0] + 1) + " needs a fix before you can see your results."
+        : bad.length + " questions need a fix before you can see your results (questions " + bad.map(function(b){ return b + 1; }).join(", ") + ").";
+      input(bad[0]).focus();
+      return null;
+    }
+    summaryErr.hidden = true; summaryErr.textContent = "";
+    return values;
+  }
+
+  function compute(values){
+    var rows = TASKS.map(function(t, i){ return {i:i, name:t.name, hours:round(values[i])}; });
+    var total = round(rows.reduce(function(a, r){ return a + r.hours; }, 0));
+    var positive = rows.filter(function(r){ return r.hours > 0; })
+      .sort(function(a, b){ return b.hours - a.hours || a.i - b.i; });
+    var shown = [];
+    if (positive.length <= 3) shown = positive.slice();
+    else {
+      var cutoff = positive[2].hours;
+      shown = positive.filter(function(r){ return r.hours >= cutoff; });
+    }
+    shown.forEach(function(r){
+      r.rank = 1 + positive.filter(function(o){ return o.hours > r.hours; }).length;
+    });
+    var shownTotal = round(shown.reduce(function(a, r){ return a + r.hours; }, 0));
+    return {rows:rows, total:total, positive:positive, shown:shown, shownTotal:shownTotal};
+  }
+
+  function render(res){
+    var html = "";
+    var n = res.positive.length;
+    if (n === 0){
+      html += '<p id="none-msg" class="lede">You entered 0 hours (or left the box blank) for every task, so there is no top three to rank. If that doesn\'t match your week, change your answers and enter the hours you spend.</p>';
+    } else {
+      if (n < 3){
+        html += '<p id="few-msg" class="lede">Only ' + (n === 1 ? "one task" : "two tasks") + ' had hours above zero, so ' + (n === 1 ? "it is" : "they are") + ' shown below.</p>';
+      }
+      var counts = {};
+      res.shown.forEach(function(r){ counts[r.hours] = (counts[r.hours] || 0) + 1; });
+      var max = res.shown[0].hours;
+      html += '<ol class="top" id="top-list">';
+      res.shown.forEach(function(r){
+        var tied = counts[r.hours] > 1;
+        html += '<li data-key="' + TASKS[r.i].key + '" data-rank="' + r.rank + '" data-hours="' + r.hours + '">' +
+          '<div class="rank">' + r.rank + '</div>' +
+          '<div class="tname">' + esc(r.name) + (tied ? '<span class="tied">(tied)</span>' : '') + '</div>' +
+          '<div class="thours">' + fmt(r.hours) + '</div>' +
+          '<div class="bar" aria-hidden="true"><i style="width:' + (max ? (r.hours / max * 100) : 0) + '%"></i></div>' +
+          '</li>';
+      });
+      html += '</ol>';
+      if (res.shown.length > 3){
+        html += '<p class="note" id="tie-note">More than three tasks are listed because some of them have the same number of hours, so they tie for a top-three spot. All tied tasks are shown.</p>';
+      } else if (res.shown.some(function(r){ return counts[r.hours] > 1; })){
+        html += '<p class="note" id="tie-note">Some of these tasks have the same number of hours, so they share a rank.</p>';
+      }
+    }
+    html += '<div class="estimate"><h3>Your entered time</h3><dl>';
+    if (n > 0){
+      html += '<dt>Hours you entered for the ' + (res.shown.length === 1 ? "task" : res.shown.length + " tasks") + ' listed above</dt><dd id="top-total">' + fmt(res.shownTotal) + ' a week</dd>';
+    }
+    html += '<dt>Total hours you entered across all 10 questions</dt><dd id="all-total">' + fmt(res.total) + ' a week</dd>';
+    if (n > 0){
+      html += '<dt>Same tasks over 4 weeks, if each week matched what you entered</dt><dd id="month-total">' + fmt(round(res.shownTotal * 4)) + '</dd>';
+    }
+    html += '</dl><p>These numbers are only the hours you entered, added up. They are not an estimate of time you would save.</p></div>';
+    if (res.total > 168){
+      html += '<p class="note" id="week-note">You entered ' + fmt(res.total) + ' in total, which is more than the 168 hours in a week. The results still use the hours you entered, but you may want to check your answers.</p>';
+    }
+    html += '<details class="all"><summary>See all 10 answers</summary><table><tbody>';
+    res.rows.forEach(function(r){
+      html += '<tr><td>' + esc(r.name) + '</td><td>' + fmt(r.hours) + '</td></tr>';
+    });
+    html += '</tbody></table></details>';
+    document.getElementById("results-body").innerHTML = html;
+    document.getElementById("results-title").textContent = visitor.firstName
+      ? visitor.firstName + ", your top time-wasters"
+      : "Your top time-wasters";
+  }
+
+  /* ---------- Sending results to Krewflo through FormSubmit ----------
+     Same FormSubmit endpoint as the krewflo.com homepage contact form.
+     PREVIEW SAFETY: real sending only happens when the page is served from
+     krewflo.com. Anywhere else (a downloaded file, a local server, a preview
+     host) sending is simulated and no request leaves the browser.
+     To publish: put this file on krewflo.com. Nothing else needs changing. */
+  var FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/Ethan@krewflo.com";
+  var SEND_TIMEOUT_MS = 15000;
+  var LIVE_HOSTS = ["krewflo.com", "www.krewflo.com"];
+  var SIMULATE = LIVE_HOSTS.indexOf(location.hostname) === -1 && window.__twForceLive !== true;
+  var SUBJECT = "Krewflo time-waster quiz results";
+
+  var sendState = { inFlight: false, sentKeys: [], lastPayload: null, lastKey: null, seq: 0, queued: null };
+  var statusBox = document.getElementById("send-status");
+
+  function hoursText(n){ n = round(n); return n.toLocaleString("en-US", {maximumFractionDigits:3}); }
+
+  function buildPayload(values, res, updated){
+    var p = {};
+    p["First name"] = visitor.firstName;
+    p["Email"] = visitor.email;
+    p["email"] = visitor.email; // FormSubmit uses this field as the reply-to address
+    TASKS.forEach(function(t, i){
+      var blank = String(input(i).value).trim() === "";
+      p[(i + 1) + ". " + t.name + " (hours per week)"] = hoursText(values[i]) + (blank ? " (left blank, counted as 0)" : "");
+    });
+    if (res.shown.length === 0){
+      p["Top time-wasters"] = "None: every task was 0 hours or left blank.";
+    } else {
+      p["Top time-wasters"] = res.shown.map(function(r){
+        var tied = res.shown.filter(function(o){ return o.hours === r.hours; }).length > 1;
+        return "#" + r.rank + " " + r.name + ": " + fmt(r.hours) + " a week" + (tied ? " (tied)" : "");
+      }).join("; ");
+    }
+    if (res.shown.length > 3) p["Tie note"] = "More than three tasks are listed because some tie for a top-three spot.";
+    p["Hours entered for the tasks listed (per week)"] = res.shown.length ? hoursText(res.shownTotal) : "0";
+    p["Total hours entered across all 10 questions (per week)"] = hoursText(res.total);
+    if (res.shown.length) p["Listed tasks over 4 weeks, if each week matched (hours)"] = hoursText(round(res.shownTotal * 4));
+    p["Submission"] = updated ? "Updated answers (this visitor changed their answers and submitted again)" : "First submission";
+    p["_subject"] = SUBJECT + (updated ? " (updated answers)" : "") + ": " + visitor.firstName;
+    p["_template"] = "table";
+    p["_captcha"] = "false";
+    return p;
+  }
+
+  function payloadKey(values){
+    return JSON.stringify([visitor.firstName, visitor.email.toLowerCase(), values.map(function(v){ return round(v); })]);
+  }
+
+  function setStatus(kind, text, retry){
+    statusBox.hidden = false;
+    var hadRetry = !!document.getElementById("retry-send");
+    statusBox.className = "send-status" + (kind ? " " + kind : "") + ((retry || hadRetry) ? " reserve" : "");
+    statusBox.innerHTML = "";
+    var p = document.createElement("p"); p.textContent = text; statusBox.appendChild(p);
+    if (retry){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "secondary"; b.id = "retry-send"; b.textContent = "Try sending again";
+      b.addEventListener("click", function(){ retrySend(); });
+      statusBox.appendChild(b);
+    }
+  }
+
+  function successText(updated){
+    if (SIMULATE) return "Preview: sending was simulated. Nothing was emailed to Krewflo." + (updated ? " (This was an updated set of answers.)" : "");
+    return updated ? "Your updated answers were sent to Krewflo." : "Your results were sent to Krewflo.";
+  }
+
+  // Real integration: POST to FormSubmit, check HTTP status and JSON success, with a timeout.
+  function postToFormSubmit(payload){
+    var fd = new FormData();
+    Object.keys(payload).forEach(function(k){ fd.append(k, payload[k]); });
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, SEND_TIMEOUT_MS);
+    return fetch(FORMSUBMIT_ENDPOINT, {
+      method: "POST", body: fd, headers: { "Accept": "application/json" }, signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){
+      return r.json().catch(function(){ return null; }).then(function(j){
+        clearTimeout(timer);
+        var ok = r.ok && j && (j.success === true || j.success === "true");
+        if (!ok) throw new Error("FormSubmit did not confirm success (HTTP " + r.status + ")");
+        return true;
+      });
+    }, function(err){ clearTimeout(timer); throw err; });
+  }
+
+  // Preview simulation: never contacts the network.
+  function simulateSend(payload){
+    // Keep a record in the page only, so the simulated submission can be inspected.
+    window.__twSimulatedPayloads = window.__twSimulatedPayloads || [];
+    window.__twSimulatedPayloads.push(JSON.parse(JSON.stringify(payload)));
+    var forced = window.__twSimResult || "success";
+    return new Promise(function(resolve, reject){
+      setTimeout(function(){
+        if (forced === "fail") reject(new Error("simulated failure"));
+        else if (forced === "timeout") reject(new Error("simulated timeout"));
+        else resolve(true);
+      }, forced === "timeout" ? 50 : 300);
+    });
+  }
+
+  function deliver(payload, key, updated){
+    sendState.inFlight = true;
+    sendState.seq++;
+    var mySeq = sendState.seq;
+    setStatus("", SIMULATE ? "Preview: simulating sending your results to Krewflo..." : "Sending your results to Krewflo...");
+    (SIMULATE ? simulateSend(payload) : postToFormSubmit(payload)).then(function(){
+      if (mySeq !== sendState.seq) return;
+      sendState.inFlight = false;
+      if (sendState.sentKeys.indexOf(key) === -1) sendState.sentKeys.push(key);
+      setStatus("ok", successText(updated));
+      flushQueue();
+    }, function(){
+      if (mySeq !== sendState.seq) return;
+      sendState.inFlight = false;
+      setStatus("fail", "Your results are shown above, but they couldn't be sent to Krewflo. You can try again.", true);
+      flushQueue();
+    });
+  }
+
+  function maybeSend(values, res){
+    var key = payloadKey(values);
+    if (sendState.inFlight){
+      // A send is still going (double click, or answers changed and resubmitted quickly).
+      // Remember the latest valid submission and handle it once the current send finishes.
+      sendState.queued = { values: values.slice(), res: res };
+      return;
+    }
+    sendState.queued = null;
+    if (sendState.sentKeys.indexOf(key) !== -1){
+      setStatus("ok", SIMULATE
+        ? "Preview: these same answers were already submitted, so nothing was sent again (sending is simulated here)."
+        : "These same answers were already sent to Krewflo, so they weren't sent again.");
+      return;
+    }
+    var updated = sendState.sentKeys.length > 0;
+    var payload = buildPayload(values, res, updated);
+    sendState.lastPayload = payload; sendState.lastKey = key; sendState.lastUpdated = updated;
+    deliver(payload, key, updated);
+  }
+
+  function flushQueue(){
+    var q = sendState.queued;
+    sendState.queued = null;
+    if (q) maybeSend(q.values, q.res);
+  }
+
+  function retrySend(){
+    if (sendState.inFlight || !sendState.lastPayload) return;
+    if (sendState.sentKeys.indexOf(sendState.lastKey) !== -1) return;
+    deliver(sendState.lastPayload, sendState.lastKey, sendState.lastUpdated);
+  }
+
+  function resetSend(){
+    sendState.seq++;
+    sendState = { inFlight: false, sentKeys: [], lastPayload: null, lastKey: null, seq: sendState.seq, queued: null };
+    statusBox.hidden = true; statusBox.innerHTML = "";
+  }
+
+  window.__twBuildPayload = buildPayload;
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var values = validateAll();
+    if (!values) return;
+    var res = compute(values);
+    render(res);
+    formView.hidden = true;
+    resultsView.hidden = false;
+    window.scrollTo(0, 0);
+    document.getElementById("results-title").focus({preventScroll:true});
+    maybeSend(values, res);
+  });
+
+  // Re-check a field as soon as it is edited, so a fixed error clears.
+  list.addEventListener("input", function(ev){
+    var inp = ev.target;
+    if (inp.classList && inp.classList.contains("invalid")){
+      var r = parseHours(inp.value);
+      if (r.ok){
+        inp.classList.remove("invalid"); inp.removeAttribute("aria-invalid");
+        var e = document.getElementById("e" + inp.id.slice(1));
+        e.hidden = true; e.textContent = "";
+        if (!list.querySelector("input.invalid")){ summaryErr.hidden = true; }
+      }
+    }
+  });
+
+  document.getElementById("change").addEventListener("click", function(){
+    resultsView.hidden = true;
+    formView.hidden = false;
+    window.scrollTo(0, 0);
+    input(0).focus({preventScroll:true});
+  });
+
+  document.getElementById("restart").addEventListener("click", function(){
+    form.reset();
+    for (var i = 0; i < TASKS.length; i++){
+      input(i).value = "";
+      input(i).classList.remove("invalid"); input(i).removeAttribute("aria-invalid");
+      var e = document.getElementById("e" + i); e.hidden = true; e.textContent = "";
+    }
+    summaryErr.hidden = true;
+    document.getElementById("results-body").innerHTML = "";
+    visitor.firstName = ""; visitor.email = "";
+    introForm.reset();
+    nameInput.value = ""; emailInput.value = "";
+    setFieldError(nameInput, "first-name-err", "");
+    setFieldError(emailInput, "email-err", "");
+    introSummary.hidden = true;
+    document.getElementById("quiz-greeting").textContent = "";
+    resultsView.hidden = true;
+    formView.hidden = true;
+    introView.hidden = false;
+    resetSend();
+    window.scrollTo(0, 0);
+  });
+
+  window.__twCompute = compute;
+  window.__twParse = parseHours;
+})();
+</script>
+</body>
+</html>
